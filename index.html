@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>من فكرة إلى مشروع ذكاء اصطناعي</title>
+<meta name="claude:search" content="عرض تقديمي تفاعلي بالعربية عن تحويل فكرة إلى مشروع ذكاء اصطناعي: تحليل المشروع، صياغة البرومبت، وفهم الموقع المطلوب. تصميم تحريري جريء بوضعين داكن وفاتح، حركات GSAP، مؤشر ماوس مخصص وتأثيرات صوتية. يشبه شرائح عرض أو موقع Landing Page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--ink:#f4f1ea;--mut:#9b978e;--line:rgba(244,241,234,.16);--card:#17171a;--acc:#ff5a36;--acc2:#d9ff3f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#f4f1ea;--ink:#111;--mut:#6a665d;--line:rgba(17,17,17,.18);--card:#fff;--acc:#e8431f;--acc2:#111;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0f}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-snap-type:y proximity;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Poppins,Cairo,sans-serif;line-height:1.6;transition:background .4s,color .4s;overflow-x:hidden}
+.slide{min-height:100svh;scroll-snap-align:start;padding:clamp(5rem,10vw,7rem) clamp(1.25rem,6vw,6rem) 4rem;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative}
+.kicker{font-family:Poppins,sans-serif;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;direction:ltr;unicode-bidi:isolate}
+h1,h2{font-family:Poppins,Cairo,sans-serif;font-weight:900;line-height:1.08;margin:.4em 0;letter-spacing:-.01em}
+h1{font-size:clamp(2.8rem,10vw,8rem)}
+h2{font-size:clamp(2rem,6vw,4.5rem);max-width:16ch}
+h1 em,h2 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(1.05rem,2vw,1.4rem);color:var(--mut);max-width:44ch}
+.grid{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);padding:1.75rem;min-height:230px;transition:background .3s,transform .3s}
+.card:hover{background:var(--acc);color:#111;transform:translateY(-4px)}
+.card:hover .num,.card:hover p{color:#111}
+.num{font-family:Poppins,sans-serif;font-weight:800;font-size:2.4rem;color:var(--acc);line-height:1;direction:ltr;display:block;text-align:start}
+.card h3{margin:.8rem 0 .3rem;font-size:1.25rem}
+.card p{margin:0;color:var(--mut);font-size:.95rem}.card p.s{color:var(--ink);font-weight:600;margin-bottom:.6rem}.card p.ex{border-top:1px solid var(--line);padding-top:.6rem;font-size:.9rem}.card:hover p.s{color:#111}
+pre.r+pre.r{margin-top:1rem}pre{direction:ltr;text-align:left;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--acc);padding:1.25rem;overflow-x:auto;font:500 .85rem/1.7 ui-monospace,Menlo,monospace;margin:2rem 0 0;max-width:100%}
+pre b{color:var(--acc)}
+.pill{display:inline-block;border:1px solid var(--line);padding:.35rem .9rem;border-radius:99px;margin:.25rem;font-size:.9rem}
+.hero-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:2rem}
+.hint{position:absolute;bottom:1.5rem;inset-inline-start:clamp(1.25rem,6vw,6rem);color:var(--mut);font-size:.85rem}
+.cta{display:inline-block;margin-top:2rem;padding:1rem 2rem;background:var(--acc);color:#111;font-weight:800;text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer;transition:transform .2s}
+.cta:hover{transform:scale(1.04)}
+.bar{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(.9rem + env(safe-area-inset-top,0px)) clamp(1.25rem,4vw,3rem) .9rem;mix-blend-mode:normal;pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{font-weight:900;font-size:1.1rem}
+.tools{display:flex;gap:.5rem}
+.tools button{background:var(--card);color:var(--ink);border:1px solid var(--line);width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.1rem;transition:border-color .2s,transform .2s}
+.tools button:hover{border-color:var(--acc);transform:rotate(12deg)}
+.dots{position:fixed;inset-inline-end:1rem;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:.6rem}
+.dots button{width:10px;height:10px;border-radius:50%;border:1px solid var(--ink);background:none;padding:0;cursor:pointer;transition:all .3s}
+.dots button.on{background:var(--acc);border-color:var(--acc);transform:scale(1.5)}
+.cur,.ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;border-radius:50%;display:none}
+.cur{width:8px;height:8px;background:var(--acc);margin:-4px 0 0 -4px}
+.ring{width:38px;height:38px;border:1.5px solid var(--acc);margin:-19px 0 0 -19px}
+@media (hover:hover) and (pointer:fine){body.cc{cursor:none}body.cc a,body.cc button{cursor:none}.cc .cur,.cc .ring{display:block}}
+@media (max-width:640px){.dots{display:none}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="cur"></div><div class="ring"></div>
+<div class="bar"><span class="logo">AI<span style="color:var(--acc)">.</span>Idea</span>
+<div class="tools"><button id="snd" aria-label="الصوت" title="الصوت">🔇</button><button id="thm" aria-label="تبديل الوضع" title="الوضع">◐</button></div></div>
+<nav class="dots" id="dots" aria-label="الشرائح"></nav>
+<main>
+<section class="slide" id="s0">
+<span class="kicker h">From Idea → To Product</span>
+<h1 class="h">من <em>فكرة</em><br>إلى مشروع ذكاء اصطناعي</h1>
+<p class="lead h">رحلة عملية من ٩ محطات: حلّل الفكرة، اكتب البرومبت الصحيح، وافهم الموقع الذي تريد بناءه قبل كتابة أول سطر.</p>
+<div class="hero-meta h"><span class="pill">تحليل</span><span class="pill">Prompt</span><span class="pill">تصميم</span><span class="pill">MVP</span></div>
+<span class="hint h">مرّر للأسفل أو استخدم الأسهم ↓</span>
+</section>
+<section class="slide" id="s1"><span class="kicker">01 — The Idea</span><h2>الفكرة وحدها <em>لا تكفي</em></h2><p class="lead">حوّلها إلى سؤال قابل للاختبار: من المستخدم؟ ما المشكلة؟ وما شكل النجاح؟</p><div class="grid"><div class="card r"><span class="num">01</span><h3>الفكرة</h3><p class="s">جملة واحدة تصف ما تريد.</p><p class="ex">اكتبها بصيغة: «أريد أداة تساعد [فئة] على [إنجاز مهمة]». الجملة الواضحة تكشف إن كانت الفكرة محددة أم عامة.</p></div><div class="card r"><span class="num">02</span><h3>المشكلة</h3><p class="s">ألم حقيقي لدى مستخدم محدد.</p><p class="ex">اسأل: من يعاني؟ كم مرة؟ وماذا يفعل الآن؟ إن لم تجد جوابًا فالفكرة تحتاج مراجعة قبل البناء.</p></div><div class="card r"><span class="num">03</span><h3>الحل بالذكاء الاصطناعي</h3><p class="s">ما الذي يفعله النموذج فعلاً؟</p><p class="ex">حدّد مهمة النموذج: تلخيص، تصنيف، توليد، أو إجابة عن أسئلة. لا تستخدمه حيث تكفي قاعدة بسيطة.</p></div><div class="card r"><span class="num">04</span><h3>المنتج</h3><p class="s">واجهة بسيطة توصل القيمة.</p><p class="ex">المستخدم لا يهمه النموذج، بل النتيجة. اجعل الواجهة مدخلًا واحدًا ومخرجًا واضحًا.</p></div></div></section>
+<section class="slide" id="s2"><span class="kicker">02 — Problem & User</span><h2>افهم <em>المستخدم</em> أولًا</h2><div class="grid"><div class="card r"><span class="num">A</span><h3>من هو المستخدم؟</h3><p class="s">وصف دقيق لشخص حقيقي.</p><p class="ex">بدل «الجميع» قل «معلّم يحتاج تحضير ١٠ اختبارات أسبوعيًا». التحديد يسهّل كل قرار لاحق.</p></div><div class="card r"><span class="num">B</span><h3>ما الألم؟</h3><p class="s">ما الذي يضيّع وقته أو ماله؟</p><p class="ex">ابحث عن مهمة متكررة ومملّة أو مكلفة، فهي أفضل مكان للذكاء الاصطناعي.</p></div><div class="card r"><span class="num">C</span><h3>ما البديل الحالي؟</h3><p class="s">كيف يحلّها اليوم؟</p><p class="ex">قد يكون جدول Excel أو موظفًا أو لا شيء. مشروعك يجب أن يكون أسرع أو أرخص أو أدق منه.</p></div></div></section>
+<section class="slide" id="s3"><span class="kicker">03 — Project Analysis</span><h2>حلّل المشروع <em>قبل</em> أن تبنيه</h2><div class="grid"><div class="card r"><span class="num">A</span><h3>الجمهور</h3><p class="s">من سيستخدمه ولماذا يهتم؟</p><p class="ex">اللغة والمستوى التقني وجهاز الاستخدام كلها تحدد شكل الواجهة ونبرة الردود.</p></div><div class="card r"><span class="num">B</span><h3>المدخلات والمخرجات</h3><p class="s">ماذا يُدخل المستخدم وماذا يتلقى؟</p><p class="ex">نص، ملف، صورة، أم صوت؟ وهل المخرج نص أو جدول أو ملف؟ هذا يحدد الهيكل التقني.</p></div><div class="card r"><span class="num">C</span><h3>البيانات</h3><p class="s">من أين تأتي ومن يملكها؟</p><p class="ex">هل تحتاج بيانات خاصة بك، أم يكفي النموذج وحده؟ وتأكد من حقوق استخدامها.</p></div><div class="card r"><span class="num">D</span><h3>المقاييس</h3><p class="s">كيف تعرف أنه نجح؟</p><p class="ex">حدّد رقمًا: دقة الإجابات، زمن الاستجابة، أو نسبة رضا المستخدمين.</p></div><div class="card r"><span class="num">E</span><h3>القيود</h3><p class="s">التكلفة والخصوصية واللغة.</p><p class="ex">كل طلب للنموذج له تكلفة، وبعض البيانات حساسة، والعربية تحتاج اختبارًا خاصًا للجودة.</p></div></div></section>
+<section class="slide" id="s4"><span class="kicker">04 — Model & Data</span><h2>اختر <em>النموذج</em> والبيانات</h2><p class="lead">قاعدة عملية: ابدأ بالأبسط، ولا تنتقل للأعقد إلا بدليل.</p><div class="grid"><div class="card r"><span class="num">01</span><h3>نموذج جاهز عبر API</h3><p class="s">الأسرع للبدء.</p><p class="ex">ابدأ به لاختبار الفكرة خلال أيام، مع برومبت جيد. يناسب معظم المشاريع الأولى.</p></div><div class="card r"><span class="num">02</span><h3>RAG: ربط ببياناتك</h3><p class="s">إجابات من مصادرك أنت.</p><p class="ex">يبحث النظام في مستنداتك ثم يمرّر النصوص المناسبة للنموذج. ممتاز للمعرفة الخاصة والمتغيرة.</p></div><div class="card r"><span class="num">03</span><h3>الضبط الدقيق</h3><p class="s">تخصيص السلوك والأسلوب.</p><p class="ex">يلزم بيانات كثيرة ومنظمة. لا تلجأ إليه إلا بعد أن يعجز البرومبت وRAG عن تحقيق الجودة.</p></div></div></section>
+<section class="slide" id="s5"><span class="kicker">05 — Prompt Craft</span><h2>عناصر <em>البرومبت</em> الخمسة</h2><div class="grid"><div class="card r"><span class="num">R</span><h3>الدور Role</h3><p class="s">من يتحدث؟</p><p class="ex">«أنت مصمم منتجات خبير». الدور يضبط الخبرة والنبرة التي يلتزم بها النموذج.</p></div><div class="card r"><span class="num">C</span><h3>السياق Context</h3><p class="s">ما الخلفية؟</p><p class="ex">اذكر الجمهور والهدف والمعلومات اللازمة. النموذج لا يعرف شيئًا عن مشروعك ما لم تخبره.</p></div><div class="card r"><span class="num">T</span><h3>المهمة Task</h3><p class="s">ما المطلوب بالضبط؟</p><p class="ex">فعل واضح واحد: صمّم، لخّص، صنّف. تجنب خلط عدة مهام في جملة واحدة.</p></div><div class="card r"><span class="num">F</span><h3>الشكل Format</h3><p class="s">كيف يكون الرد؟</p><p class="ex">جدول، JSON، أو قائمة نقاط. تحديد الشكل يوفر عليك التنظيف والمعالجة لاحقًا.</p></div><div class="card r"><span class="num">L</span><h3>القيود Constraints</h3><p class="s">ما الحدود؟</p><p class="ex">الطول، اللغة، ما يُمنع ذكره. القيود تقلل الأخطاء والحشو.</p></div></div></section>
+<section class="slide" id="s6"><span class="kicker">06 — Prompt in Action</span><h2>من برومبت ضعيف إلى <em>قوي</em></h2><p class="lead">الفرق بين النتيجتين هو التحديد، وليس طول النص.</p><pre class="r"><b>Weak:</b> Make me a website for my Quran platform.</pre>
+<pre class="r"><b>Role:</b> You are a senior product designer.
+<b>Context:</b> A Quran memorization platform for adults.
+<b>Task:</b> Design the landing page structure.
+<b>Format:</b> Table of sections: goal, content, CTA.
+<b>Constraints:</b> Arabic-first, mobile-first, max 6 sections.</pre>
+<p class="lead r" style="margin-top:1.5rem">نصيحة للعرض: جرّب البرومبتين أمام الجمهور وقارن النتيجتين مباشرة، ثم عدّل الجملة الأضعف وكرّر.</p></section>
+<section class="slide" id="s7"><span class="kicker">07 — Understand the Site</span><h2>افهم <em>الموقع</em> الذي تريده</h2><div class="grid"><div class="card r"><span class="num">01</span><h3>الصفحات</h3><p class="s">ما الصفحات الأساسية؟</p><p class="ex">ارسم مسار المستخدم من الوصول إلى الهدف: رئيسية، خدمة، تسجيل. كل صفحة لها هدف واحد.</p></div><div class="card r"><span class="num">02</span><h3>المكوّنات</h3><p class="s">اللبنات المتكررة.</p><p class="ex">هيرو، بطاقات، نماذج، تنقّل. تحديدها مبكرًا يوحّد التصميم ويسرّع التنفيذ.</p></div><div class="card r"><span class="num">03</span><h3>الهوية</h3><p class="s">ألوان وخطوط ونبرة.</p><p class="ex">اجمع ٣ مراجع بصرية تعجبك واكتب لماذا. هذا يجعل برومبت التصميم دقيقًا.</p></div><div class="card r"><span class="num">04</span><h3>التفاعل</h3><p class="s">حركات وحالات واستجابة.</p><p class="ex">ماذا يحدث عند التحويم والنقر والتحميل والخطأ؟ وكيف يظهر على الجوال؟</p></div></div></section>
+<section class="slide" id="s8"><span class="kicker">08 — Roadmap</span><h2>خارطة <em>MVP</em> في أربعة أسابيع</h2><div class="grid"><div class="card r"><span class="num">W1</span><h3>تحقّق</h3><p class="s">حدّث الفكرة مع ٥ مستخدمين.</p><p class="ex">قابل مستخدمين حقيقيين واسألهم عن مشكلتهم، لا عن رأيهم في فكرتك.</p></div><div class="card r"><span class="num">W2</span><h3>نموذج أولي</h3><p class="s">برومبت وواجهة بسيطة.</p><p class="ex">ابنِ أصغر نسخة تعمل من البداية للنهاية، ولو كانت بدون تنسيق جميل.</p></div><div class="card r"><span class="num">W3</span><h3>اختبار</h3><p class="s">قِس الجودة وحسّن البرومبت.</p><p class="ex">جهّز ٢٠ حالة اختبار ثابتة، وقارن النتائج بعد كل تعديل.</p></div><div class="card r"><span class="num">W4</span><h3>إطلاق</h3><p class="s">انشر وراقب وكرّر.</p><p class="ex">أطلق لمجموعة صغيرة، وراقب المقاييس التي حددتها، ثم قرّر ما يُضاف.</p></div></div></section>
+<section class="slide" id="s9">
+<span class="kicker">Let’s Build</span>
+<h2 class="r">ابدأ بـ<em>برومبت واحد</em> اليوم</h2>
+<p class="lead r">أفضل مشروع هو الذي يخرج من رأسك إلى المتصفح.</p>
+<button class="cta r" id="top">العودة للبداية ↑</button>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,body=document.body;
+/* Theme */
+var saved=null;try{saved=localStorage.getItem('th')}catch(e){}
+root.setAttribute('data-theme',saved||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
+/* Sound (synthesized, no files) */
+var ctx=null,on=false;
+function tone(f,d,type,v,slide){
+ if(!on)return;
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+ var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+ o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+ if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);
+ g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d)}catch(e){}
+}
+var sfx={hover:function(){tone(880,.07,'triangle',.03)},click:function(){tone(520,.12,'square',.04,260)},whoosh:function(){tone(180,.35,'sawtooth',.03,900)},chime:function(){tone(660,.2,'sine',.05);setTimeout(function(){tone(990,.3,'sine',.04)},90)}};
+var snd=document.getElementById('snd');
+snd.onclick=function(){on=!on;snd.textContent=on?'🔊':'🔇';if(on){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}sfx.chime()}};
+document.getElementById('thm').onclick=function(){var n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('th',n)}catch(e){}sfx.click()};
+/* Animations */
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm)gsap.defaults({duration:.01});
+gsap.registerPlugin(ScrollTrigger);
+gsap.from('#s0 .h',{y:60,opacity:0,duration:.9,stagger:.15,ease:'power3.out',delay:.2});
+var slides=[].slice.call(document.querySelectorAll('.slide')),dots=document.getElementById('dots'),cur=0;
+slides.forEach(function(s,i){
+ var b=document.createElement('button');b.setAttribute('aria-label','الشريحة '+(i+1));
+ b.onclick=function(){go(i)};dots.appendChild(b);
+ var items=s.querySelectorAll('.r,h2,.lead,.kicker');
+ if(i>0)gsap.from(items,{y:70,opacity:0,duration:.8,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 65%',toggleActions:'play none none reverse'}});
+ ScrollTrigger.create({trigger:s,start:'top 50%',end:'bottom 50%',onToggle:function(self){if(self.isActive){if(i!==cur&&i!==0)sfx.whoosh();cur=i;[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}}});
+});
+dots.children[0].classList.add('on');
+function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:rm?'auto':'smooth'})}
+addEventListener('keydown',function(e){
+ if(['ArrowDown','PageDown','ArrowLeft'].indexOf(e.key)>-1||(e.key===' '&&e.target===body)){e.preventDefault();go(cur+1)}
+ else if(['ArrowUp','PageUp','ArrowRight'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+});
+document.getElementById('top').onclick=function(){sfx.click();go(0)};
+/* Custom cursor */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
+ body.classList.add('cc');
+ var dot=document.querySelector('.cur'),ring=document.querySelector('.ring');
+ var dx=gsap.quickTo(dot,'x',{duration:.1}),dy=gsap.quickTo(dot,'y',{duration:.1});
+ var rx=gsap.quickTo(ring,'x',{duration:.45,ease:'power3'}),ry=gsap.quickTo(ring,'y',{duration:.45,ease:'power3'});
+ addEventListener('mousemove',function(e){dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY)});
+ document.querySelectorAll('.card,button,.pill,pre').forEach(function(el){
+  el.addEventListener('mouseenter',function(){gsap.to(ring,{scale:1.9,backgroundColor:'rgba(255,90,54,.18)',duration:.3});gsap.to(dot,{scale:0,duration:.2});sfx.hover()});
+  el.addEventListener('mouseleave',function(){gsap.to(ring,{scale:1,backgroundColor:'rgba(255,90,54,0)',duration:.3});gsap.to(dot,{scale:1,duration:.2})});
+  el.addEventListener('click',sfx.click);
+ });
+}
+})();
+</script>
+</body>
+</html>
